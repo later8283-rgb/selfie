@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unlock your selfie · 解锁你的自拍照</title>
-<meta name="description" content="Paste an X post link to unlock your selfie.">
+<meta name="description" content="Paste a post link from @Qlamb352676 on X to unlock your selfie.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#000;color:#fff;min-height:100vh}
@@ -27,13 +27,13 @@ button:active{transform:scale(.99)}
 <body>
 <main class="wrap" id="gate">
   <h1>Unlock your selfie<br>解锁你的自拍照</h1>
-  <p class="sub">Paste any X post link below to unlock.<br>在下面粘贴任意一条 X 帖子链接，即可解锁。</p>
+  <p class="sub">Paste a post link from @Qlamb352676 below to unlock.<br>在下面粘贴 @Qlamb352676 的一条 X 帖子链接，即可解锁。</p>
   <div class="step">
     <b>Step 1 / 1 · 第一步</b>
-    <p>Copy a post link from X and paste it here.<br>复制一条 X 帖子链接，粘贴到这里。</p>
-    <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/username/status/1234567890">
+    <p>Copy a post link from @Qlamb352676 on X and paste it here. Other accounts won't work.<br>复制 @Qlamb352676 的一条 X 帖子链接，粘贴到这里。其他账号的链接不行。</p>
+    <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/Qlamb352676/status/1234567890">
   </div>
-  <p class="err" id="err">That doesn't look like an X post link. 这不像 X 帖子链接，再检查一下。</p>
+  <p class="err" id="err">Only post links from @Qlamb352676 work. 只能用 @Qlamb352676 的帖子链接，再检查一下。</p>
   <button id="unlock" type="button">Unlock · 解锁</button>
 </main>
 <div id="reveal" aria-label="Your selfie">
@@ -45,7 +45,7 @@ button:active{transform:scale(.99)}
   var input=document.getElementById('link'),err=document.getElementById('err');
   function valid(v){
     v=(v||'').trim();
-    return /^https?:\/\/(www\.)?(x\.com|twitter\.com)\/[A-Za-z0-9_]{1,15}\/status\/\d+([/?#].*)?$/.test(v);
+    return /^https?:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/Qlamb352676\/status\/\d+([/?#].*)?$/i.test(v);
   }
   function unlock(){
     if(!valid(input.value)){err.style.display='block';input.focus();return;}
